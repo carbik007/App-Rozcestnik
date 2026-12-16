@@ -68,6 +68,8 @@ public class MainActivity extends Activity {
             scroll.postDelayed(this, 24);
         }
     };
+    private boolean resumed;
+    private App pendingUpdate;
     private boolean refreshing;
     private Button refresh;
     private int remaining;
@@ -85,6 +87,7 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        checkForAppUpdate();
         getWindow().getDecorView().setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         getWindow().setStatusBarColor(BACKGROUND);
@@ -153,6 +156,73 @@ public class MainActivity extends Activity {
         scroll.setOnDragListener(this::handleCardDrag);
         renderCards();
         reload(false);
+    }
+
+    private void checkForAppUpdate() {
+        final String installedVersion;
+        try {
+            installedVersion = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (android.content.pm.PackageManager.NameNotFoundException error) {
+            return;
+        }
+        requests.execute(() -> {
+            App update = new App();
+            update.owner = OWNER;
+            update.repo = "App-Rozcestnik";
+            update.externalApk = "";
+            update.release = new JSONObject();
+            JSONObject release = fetchRelease(update);
+            if (release == null || !isNewerVersion(release.optString("tag_name"), installedVersion)) return;
+            update.release = release;
+            if (download(update) == null) return;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                pendingUpdate = update;
+                showPendingUpdate();
+            });
+        });
+    }
+
+    static boolean isNewerVersion(String offered, String installed) {
+        if (offered == null || installed == null
+                || !offered.matches("v?[0-9]+\\.[0-9]+\\.[0-9]+")
+                || !installed.matches("[0-9]+\\.[0-9]+\\.[0-9]+")) return false;
+        String[] offeredParts = offered.replaceFirst("^v", "").split("\\.");
+        String[] installedParts = installed.split("\\.");
+        try {
+            for (int i = 0; i < offeredParts.length; i++) {
+                int comparison = Integer.compare(Integer.parseInt(offeredParts[i]),
+                        Integer.parseInt(installedParts[i]));
+                if (comparison != 0) return comparison > 0;
+            }
+        } catch (NumberFormatException error) {
+            return false;
+        }
+        return false;
+    }
+
+    private void showPendingUpdate() {
+        if (!resumed || pendingUpdate == null) return;
+        App update = pendingUpdate;
+        pendingUpdate = null;
+        String version = update.release.optString("tag_name");
+        String apk = download(update);
+        new AlertDialog.Builder(this).setTitle("Nová verze App Rozcestníku")
+                .setMessage("Je dostupná verze " + version + ".")
+                .setNegativeButton("Později", null)
+                .setPositiveButton("Stáhnout APK", (dialog, which) -> openUrl(apk))
+                .show();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        resumed = true;
+        showPendingUpdate();
+    }
+
+    @Override protected void onPause() {
+        resumed = false;
+        super.onPause();
     }
 
     private void renderCards() {
