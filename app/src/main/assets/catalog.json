@@ -1,0 +1,185 @@
+[
+  {
+    "repo": "FieldSales-Releases",
+    "title": "Evidence prodeje v terénu",
+    "mark": "▥",
+    "color": "#174D9A",
+    "release": {
+      "tag_name": "v1.9.15",
+      "published_at": "2026-12-14T19:39:13Z",
+      "html_url": "https://github.com/carbik007/FieldSales-Releases/releases/tag/v1.9.15",
+      "assets": [
+        {
+          "name": "FieldSales-1.9.15.apk",
+          "browser_download_url": "https://github.com/carbik007/FieldSales-Releases/releases/download/v1.9.15/FieldSales-1.9.15.apk"
+        }
+      ],
+      "body": "Automatické sestavení a kontrola podpisu aktualizací. Funkce prodeje a skladu zůstávají beze změny."
+    },
+    "packageName": "cz.carbol.fieldsales"
+  },
+  {
+    "repo": "ScanTool",
+    "title": "ScanTool",
+    "mark": "▣",
+    "color": "#13724C",
+    "release": {
+      "tag_name": "v4.7.4",
+      "published_at": "2026-12-15T17:38:57Z",
+      "html_url": "https://github.com/carbik007/ScanTool/releases/tag/v4.7.4",
+      "assets": [
+        {
+          "name": "ScanTool-4.7.4.apk",
+          "browser_download_url": "https://github.com/carbik007/ScanTool/releases/download/v4.7.4/ScanTool-4.7.4.apk"
+        }
+      ],
+      "body": "Nabídka aktualizace nově odkazuje přímo na stažení podepsaného APK, bez mezikroku přes stránku vydání."
+    },
+    "packageName": "cz.carbol.scantool"
+  },
+  {
+    "repo": "PTS-Menu",
+    "title": "PTS Menu",
+    "mark": "♨",
+    "color": "#A74A09",
+    "release": {
+      "tag_name": "v1.0.14",
+      "published_at": "2026-12-11T07:29:58Z",
+      "html_url": "https://github.com/carbik007/PTS-Menu/releases/tag/v1.0.14",
+      "assets": [],
+      "body": ""
+    },
+    "packageName": "cz.ptsndt.menu"
+  },
+  {
+    "repo": "Zlepsovak-Android",
+    "title": "Zlepšovák.cz",
+    "mark": "Ž",
+    "color": "#6744A3",
+    "release": {
+      "tag_name": "v1.3.14",
+      "published_at": "2026-12-09T18:44:11Z",
+      "html_url": "https://github.com/carbik007/Zlepsovak-Android/releases/tag/v1.3.14",
+      "assets": [
+        {
+          "name": "Zlepsovak.apk",
+          "browser_download_url": "https://github.com/carbik007/Zlepsovak-Android/releases/download/v1.3.14/Zlepsovak.apk"
+        }
+      ],
+      "body": "## What's Changed\n* Zlepsovak v1.3.14 - Commons Lang build classpath fix by @carbik007 in https://github.com/carbik007/Zlepsovak-Android/pull/14\n\n\n**Full Changelog**: https://github.com/carbik007/Zlepsovak-Android/compare/v1.3.13...v1.3.14"
+    },
+    "packageName": "cz.zlepsovak.webapp"
+  },
+  {
+    "repo": "Ganzo-Android",
+    "title": "Ganzo.cz",
+    "mark": "G",
+    "color": "#AD2527",
+    "release": {
+      "tag_name": "v1.0.1",
+      "published_at": "2026-12-09T19:23:06Z",
+      "html_url": "https://github.com/carbik007/Ganzo-Android/releases/tag/v1.0.1",
+      "assets": [
+        {
+          "name": "Ganzo.apk",
+          "browser_download_url": "https://github.com/carbik007/Ganzo-Android/releases/download/v1.0.1/Ganzo.apk"
+        }
+      ],
+      "body": "- Nová ikona aplikace a fotografická úvodní obrazovka.\r\n- Krátká animace loga při spuštění.\r\n- První vydání podepsané stálým klíčem Ganzo.cz.\r\n\r\nStáhněte soubor **Ganzo.apk**. Pokud máte nainstalovanou testovací verzi z GitHub Actions, před první instalací ji odinstalujte kvůli odlišnému podpisu."
+    },
+    "packageName": "cz.ganzo.webapp"
+  },
+  {
+    "repo": "SRM-Android",
+    "title": "SRMknives.cz",
+    "mark": "SRM",
+    "color": "#253F69",
+    "release": {
+      "tag_name": "v1.0.0",
+      "published_at": "2026-12-09T20:20:30Z",
+      "html_url": "https://github.com/carbik007/SRM-Android/releases/tag/v1.0.0",
+      "assets": [
+        {
+          "name": "SRMKnives.apk",
+          "browser_download_url": "https://github.com/carbik007/SRM-Android/releases/download/v1.0.0/SRMKnives.apk"
+        }
+      ],
+      "body": "První vydání aplikace SRM Knives pro Android 6.0 a novější.\r\n\r\n- Přístup k e-shopu srmknives.cz a menu v pěti jazycích.\r\n- Oblíbené položky, skenování EAN a sdílení odkazů.\r\n- Kontrola nových verzí přes GitHub Releases.\r\n\r\nPro instalaci stáhněte soubor **SRMKnives.apk** v sekci Assets."
+    },
+    "packageName": "cz.srmknives.webapp"
+  },
+  {
+    "repo": "StoKaret-Android",
+    "title": "StoKaret",
+    "mark": "SK",
+    "color": "#15478C",
+    "release": {
+      "tag_name": "v1.6.35",
+      "published_at": "2026-12-10T21:11:27Z",
+      "html_url": "https://github.com/carbik007/StoKaret-Android/releases/tag/v1.6.35",
+      "assets": [
+        {
+          "name": "StoKaret-1.6.35.apk",
+          "browser_download_url": "https://github.com/carbik007/StoKaret-Android/releases/download/v1.6.35/StoKaret-1.6.35.apk"
+        }
+      ]
+    },
+    "packageName": "cz.stokaret.app"
+  },
+  {
+    "repo": "Evidence-vozidel",
+    "title": "Evidence vozidel",
+    "mark": "EV",
+    "color": "#19645D",
+    "release": {
+      "tag_name": "v1.5.14",
+      "published_at": "2026-12-15T20:41:45Z",
+      "html_url": "https://github.com/carbik007/Evidence-vozidel/releases/tag/v1.5.14",
+      "assets": [
+        {
+          "name": "app-release.apk",
+          "browser_download_url": "https://github.com/carbik007/Evidence-vozidel/releases/download/v1.5.14/app-release.apk"
+        }
+      ]
+    },
+    "packageName": "cz.fleetcore.app",
+    "owner": "carbik007"
+  },
+  {
+    "repo": "PrestaStock-Mobile",
+    "title": "PrestaStock Mobile",
+    "mark": "PS",
+    "color": "#254784",
+    "packageName": "cz.prestastock.mobile",
+    "release": {},
+    "localOnly": true
+  },
+  {
+    "repo": "PrestaOrder-Mobile",
+    "title": "PrestaOrder Mobile",
+    "mark": "PO",
+    "color": "#254784",
+    "packageName": "cz.prestaorder.mobile",
+    "release": {},
+    "fallbackVersion": "v3.2.29",
+    "externalApk": "https://rbik.cz/download/PrestaOrderMobile/PrestaOrderMobile.apk"
+  },
+  {
+    "repo": "GNSS-Monitor",
+    "title": "GNSS Monitor",
+    "mark": "GN",
+    "color": "#254784",
+    "packageName": "cz.carbol.gnssmonitor",
+    "release": {
+      "tag_name": "v1.9.31",
+      "published_at": "2026-12-16T19:49:27Z",
+      "html_url": "https://github.com/carbik007/GNSS-Monitor/releases/tag/v1.9.31",
+      "assets": [
+        {
+          "name": "GNSS-Monitor-v1.9.31.apk",
+          "browser_download_url": "https://github.com/carbik007/GNSS-Monitor/releases/download/v1.9.31/GNSS-Monitor-v1.9.31.apk"
+        }
+      ]
+    }
+  }
+]
