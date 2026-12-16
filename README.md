@@ -1,4 +1,4 @@
-# App Rozcestník 1.0.6
+# App Rozcestník 1.0.7
 
 Nativní aplikace pro Android 6.0 a novější. Otevřete tuto složku v Android Studiu s JDK 17 a Android SDK 35. Po synchronizaci Gradlu lze aplikaci spustit tlačítkem Run. Pro příkazové sestavení s nainstalovaným Gradlem 8.9 použijte `gradle :app:assembleDebug`.
 
@@ -11,3 +11,5 @@ Další veřejný repozitář přidáte tlačítkem **+**. Pro spuštění vlast
 Tlačítkem **Tagy** na kartě přidáte nebo odeberete tagy oddělené čárkou. Výběrem tagu nahoře zobrazíte odpovídající karty. Při přetahování se předem ukáže místo vložení. Přesun ve filtrovaném seznamu zachová pozice skrytých karet. GNSS Monitor se spouští z instalace v telefonu. Jeho karta načítá vydání z repozitáře carbik007/GNSS-Monitor.
 
 Rozcestník při spuštění kontroluje vlastní novou verzi v GitHub Releases. Pokud má novější vydání přiložené APK, nabídne přímé stažení. Instalaci potvrzuje uživatel v Androidu.
+
+Aktuální verze Rozcestníku je v záhlaví. Tlačítko se sluncem nebo měsícem přepíná tmavý a světlý vzhled. Volba se ukládá do telefonu.

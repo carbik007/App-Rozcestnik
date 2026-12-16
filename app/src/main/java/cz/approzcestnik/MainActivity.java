@@ -40,10 +40,12 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
-    private static final int BACKGROUND = 0xffe8eff9;
-    private static final int INK = 0xff11254a;
-    private static final int MUTED = 0xff4e5e73;
-    private static final int BLUE = 0xff084b9d;
+    private static final int CARD_GAP = 4;
+    private boolean darkMode;
+    private int background;
+    private int ink;
+    private int muted;
+    private int accent;
     private static final String OWNER = "carbik007";
     private final ExecutorService requests = Executors.newFixedThreadPool(3);
     private final ArrayList<App> apps = new ArrayList<>();
@@ -86,17 +88,24 @@ public class MainActivity extends Activity {
     }
 
     @Override public void onCreate(Bundle state) {
+        darkMode = getPreferences(MODE_PRIVATE).getBoolean("dark_mode", true);
+        setTheme(darkMode ? android.R.style.Theme_Material_NoActionBar
+                : android.R.style.Theme_Material_Light_NoActionBar);
         super.onCreate(state);
+        background = darkMode ? 0xff10151e : 0xffe8eff9;
+        ink = darkMode ? 0xffeef3fc : 0xff11254a;
+        muted = darkMode ? 0xffbdc8da : 0xff4e5e73;
+        accent = darkMode ? 0xffbad7ff : 0xff084b9d;
         checkForAppUpdate();
         getWindow().getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
-        getWindow().setStatusBarColor(BACKGROUND);
-        getWindow().setNavigationBarColor(BACKGROUND);
+                darkMode ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        getWindow().setStatusBarColor(background);
+        getWindow().setNavigationBarColor(background);
 
         scroll = new ScrollView(this);
-        scroll.setBackgroundColor(BACKGROUND);
+        scroll.setBackgroundColor(background);
         LinearLayout content = column();
-        content.setPadding(dp(12), dp(12), dp(12), dp(14));
+        content.setPadding(dp(8), dp(4), dp(8), dp(6));
         scroll.addView(content);
         if (android.os.Build.VERSION.SDK_INT >= 35) {
             scroll.setOnApplyWindowInsetsListener((view, insets) -> {
@@ -110,13 +119,22 @@ public class MainActivity extends Activity {
         setContentView(scroll);
 
         LinearLayout header = row();
-        header.setPadding(dp(4), 0, 0, dp(12));
+        header.setPadding(dp(2), 0, 0, dp(3));
         ImageView logo = new ImageView(this);
         logo.setImageResource(cz.approzcestnik.R.drawable.launcher);
-        header.addView(logo, new LinearLayout.LayoutParams(dp(42), dp(42)));
-        TextView title = label("App Rozcestník", 24, INK, true);
-        title.setPadding(dp(10), 0, 0, 0);
-        header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        header.addView(logo, new LinearLayout.LayoutParams(dp(32), dp(32)));
+        LinearLayout heading = column();
+        heading.setPadding(dp(6), 0, dp(4), 0);
+        heading.addView(label("App Rozcestník", 18, ink, true));
+        heading.addView(label("Verze " + installedVersion(), 11, muted, false));
+        header.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
+        Button theme = button(darkMode ? "☀" : "☾", 20);
+        theme.setContentDescription(darkMode ? "Přepnout na světlý vzhled" : "Přepnout na tmavý vzhled");
+        theme.setOnClickListener(v -> {
+            getPreferences(MODE_PRIVATE).edit().putBoolean("dark_mode", !darkMode).apply();
+            recreate();
+        });
+        header.addView(theme, new LinearLayout.LayoutParams(dp(48), dp(48)));
         refresh = button("↻", 24);
         refresh.setContentDescription("Obnovit verze");
         refresh.setOnClickListener(v -> reload(true));
@@ -137,7 +155,7 @@ public class MainActivity extends Activity {
                 addCatalogEntry(custom.getJSONObject(i), true);
             }
         } catch (Exception error) {
-            content.addView(label("Seznam aplikací se nepodařilo načíst.", 16, INK, false));
+            content.addView(label("Seznam aplikací se nepodařilo načíst.", 16, ink, false));
             refresh.setEnabled(false);
             return;
         }
@@ -147,7 +165,7 @@ public class MainActivity extends Activity {
         tagFilter = button("", 14);
         tagFilter.setOnClickListener(v -> showTagFilter());
         LinearLayout.LayoutParams filterParams = new LinearLayout.LayoutParams(-1, dp(48));
-        filterParams.bottomMargin = dp(8);
+        filterParams.bottomMargin = dp(CARD_GAP);
         content.addView(tagFilter, filterParams);
         cards = column();
         cards.setClipChildren(false);
@@ -155,16 +173,25 @@ public class MainActivity extends Activity {
         updateTagFilter();
         scroll.setOnDragListener(this::handleCardDrag);
         renderCards();
+        if (state != null) scroll.post(() -> scroll.scrollTo(0, state.getInt("scroll_position")));
         reload(false);
     }
 
-    private void checkForAppUpdate() {
-        final String installedVersion;
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putInt("scroll_position", scroll.getScrollY());
+    }
+
+    private String installedVersion() {
         try {
-            installedVersion = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
         } catch (android.content.pm.PackageManager.NameNotFoundException error) {
-            return;
+            return "—";
         }
+    }
+
+    private void checkForAppUpdate() {
+        String installedVersion = installedVersion();
         requests.execute(() -> {
             App update = new App();
             update.owner = OWNER;
@@ -244,7 +271,7 @@ public class MainActivity extends Activity {
                 cards.addView(line);
             }
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
-            params.bottomMargin = dp(8);
+            params.bottomMargin = dp(CARD_GAP);
             if (columns == 2 && i % columns == 0) params.rightMargin = dp(8);
             App app = visibleApps.get(i);
             app.card = card(app);
@@ -470,7 +497,7 @@ public class MainActivity extends Activity {
             }
             rowHeight = Math.max(rowHeight, origin.height());
             if ((i + 1) % columns == 0) {
-                top += rowHeight + dp(8);
+                top += rowHeight + dp(CARD_GAP);
                 rowHeight = 0;
             }
         }
@@ -630,12 +657,11 @@ public class MainActivity extends Activity {
 
     private View card(App app) {
         LinearLayout card = row();
-        card.setMinimumHeight(dp(92));
-        card.setPadding(dp(10), dp(10), dp(9), dp(10));
-        GradientDrawable surface = rounded(Color.WHITE, 16);
-        surface.setStroke(dp(1), 0xffd5deeb);
+        card.setPadding(dp(8), dp(3), dp(6), dp(3));
+        GradientDrawable surface = rounded(darkMode ? 0xff1a2433 : Color.WHITE, 12);
+        surface.setStroke(dp(1), darkMode ? 0xff33435a : 0xffd5deeb);
         card.setBackground(surface);
-        int iconSize = dp(55);
+        int iconSize = dp(48);
         View appIcon = icon(app);
         appIcon.setContentDescription("Otevřít aplikaci: " + app.title);
         appIcon.setFocusable(true);
@@ -643,14 +669,14 @@ public class MainActivity extends Activity {
         card.addView(appIcon, new LinearLayout.LayoutParams(iconSize, iconSize));
 
         LinearLayout info = column();
-        info.setPadding(dp(10), 0, dp(6), 0);
-        info.addView(label(app.title, 17, INK, true));
-        app.details = label("", 13, MUTED, false);
+        info.setPadding(dp(7), 0, 0, 0);
+        info.addView(label(app.title, 16, ink, true));
+        app.details = label("", 12, muted, false);
         info.addView(app.details);
         updateDetails(app);
         card.addView(info, new LinearLayout.LayoutParams(0, -2, 1));
         if (!app.tags.isEmpty()) {
-            info.addView(label(android.text.TextUtils.join(" · ", app.tags), 13, BLUE, false));
+            info.addView(label(android.text.TextUtils.join(" · ", app.tags), 13, accent, false));
         }
         card.setOnLongClickListener(v -> beginCardDrag(app));
         if (app.custom) {
@@ -662,9 +688,7 @@ public class MainActivity extends Activity {
 
         LinearLayout actions = row();
         actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams actionRow = new LinearLayout.LayoutParams(-1, -2);
-        actionRow.topMargin = dp(6);
-        info.addView(actions, actionRow);
+        info.addView(actions, new LinearLayout.LayoutParams(-1, -2));
 
         Button tags = button("Tagy", 13);
         tags.setContentDescription("Upravit tagy: " + app.title);
@@ -724,7 +748,7 @@ public class MainActivity extends Activity {
         }
         if (!app.release.has("tag_name")) {
             if (!app.fallbackVersion.isEmpty()) {
-                app.details.setText(app.fallbackVersion + "\nAPK ke stažení");
+                app.details.setText(app.fallbackVersion + " · APK ke stažení");
                 return;
             }
             app.details.setText(app.release.optBoolean("no_release") || !app.custom
@@ -742,8 +766,8 @@ public class MainActivity extends Activity {
         } catch (java.text.ParseException ignored) {
             // Keep the explicit unknown date label.
         }
-        String text = app.release.optString("tag_name", "Verze neznámá") + "\n" + shownDate;
-        if (download(app) == null) text += "\nAPK není přiloženo";
+        String text = app.release.optString("tag_name", "Verze neznámá") + " · " + shownDate;
+        if (download(app) == null) text += " · Bez APK";
         app.details.setText(text);
     }
 
@@ -907,14 +931,15 @@ public class MainActivity extends Activity {
         button.setText(text);
         button.setAllCaps(false);
         button.setTextSize(size);
-        button.setTextColor(BLUE);
+        button.setTextColor(accent);
         button.setMinimumWidth(dp(48));
         button.setMinWidth(dp(48));
         button.setPadding(dp(10), 0, dp(10), 0);
         button.setStateListAnimator(null);
         button.setBackground(new android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(0x22084b9d),
-                rounded(0xffd7e8ff, 24), null));
+                android.content.res.ColorStateList.valueOf(darkMode ? 0x33bad7ff : 0x22084b9d),
+                new android.graphics.drawable.InsetDrawable(
+                        rounded(darkMode ? 0xff293a52 : 0xffd7e8ff, 16), 0, dp(5), 0, dp(5)), null));
         return button;
     }
 
