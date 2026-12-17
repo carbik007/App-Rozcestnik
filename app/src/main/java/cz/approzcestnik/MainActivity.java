@@ -92,10 +92,10 @@ public class MainActivity extends Activity {
         setTheme(darkMode ? android.R.style.Theme_Material_NoActionBar
                 : android.R.style.Theme_Material_Light_NoActionBar);
         super.onCreate(state);
-        background = darkMode ? 0xff10151e : 0xffe8eff9;
-        ink = darkMode ? 0xffeef3fc : 0xff11254a;
-        muted = darkMode ? 0xffbdc8da : 0xff4e5e73;
-        accent = darkMode ? 0xffbad7ff : 0xff084b9d;
+        background = darkMode ? 0xff080914 : 0xffe8eff9;
+        ink = darkMode ? 0xfff3f2ff : 0xff11254a;
+        muted = darkMode ? 0xffb5c2df : 0xff4e5e73;
+        accent = darkMode ? 0xff73f8ff : 0xff084b9d;
         checkForAppUpdate();
         getWindow().getDecorView().setSystemUiVisibility(
                 darkMode ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
@@ -129,6 +129,7 @@ public class MainActivity extends Activity {
         heading.addView(label("Verze " + installedVersion(), 11, muted, false));
         header.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
         Button theme = button(darkMode ? "☀" : "☾", 20);
+        if (darkMode) theme.setTextColor(0xffdfb8ff);
         theme.setContentDescription(darkMode ? "Přepnout na světlý vzhled" : "Přepnout na tmavý vzhled");
         theme.setOnClickListener(v -> {
             getPreferences(MODE_PRIVATE).edit().putBoolean("dark_mode", !darkMode).apply();
@@ -658,8 +659,8 @@ public class MainActivity extends Activity {
     private View card(App app) {
         LinearLayout card = row();
         card.setPadding(dp(8), dp(3), dp(6), dp(3));
-        GradientDrawable surface = rounded(darkMode ? 0xff1a2433 : Color.WHITE, 12);
-        surface.setStroke(dp(1), darkMode ? 0xff33435a : 0xffd5deeb);
+        GradientDrawable surface = rounded(darkMode ? 0xff10152a : Color.WHITE, 12);
+        surface.setStroke(dp(1), darkMode ? 0xff476184 : 0xffd5deeb);
         card.setBackground(surface);
         int iconSize = dp(48);
         View appIcon = icon(app);
@@ -936,10 +937,12 @@ public class MainActivity extends Activity {
         button.setMinWidth(dp(48));
         button.setPadding(dp(10), 0, dp(10), 0);
         button.setStateListAnimator(null);
+        GradientDrawable buttonSurface = rounded(darkMode ? 0xff172844 : 0xffd7e8ff, 16);
+        if (darkMode) buttonSurface.setStroke(dp(1), 0xff38758e);
         button.setBackground(new android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(darkMode ? 0x33bad7ff : 0x22084b9d),
+                android.content.res.ColorStateList.valueOf(darkMode ? 0x3373f8ff : 0x22084b9d),
                 new android.graphics.drawable.InsetDrawable(
-                        rounded(darkMode ? 0xff293a52 : 0xffd7e8ff, 16), 0, dp(5), 0, dp(5)), null));
+                        buttonSurface, 0, dp(5), 0, dp(5)), null));
         return button;
     }
 

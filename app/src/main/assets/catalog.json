@@ -181,5 +181,22 @@
         }
       ]
     }
+  },
+  {
+    "repo": "NDT-Star-Inspect-Releases",
+    "title": "NDT Star Inspect",
+    "mark": "ND",
+    "color": "#254784",
+    "release": {
+      "tag_name": "v1.1.9",
+      "published_at": "2026-12-16T12:21:19Z",
+      "html_url": "https://github.com/carbik007/NDT-Star-Inspect-Releases/releases/tag/v1.1.9",
+      "assets": [
+        {
+          "name": "NDTStarInspect.apk",
+          "browser_download_url": "https://github.com/carbik007/NDT-Star-Inspect-Releases/releases/download/v1.1.9/NDTStarInspect.apk"
+        }
+      ]
+    }
   }
 ]
