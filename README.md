@@ -17,3 +17,7 @@ Aktuální verze Rozcestníku je v záhlaví. Tlačítko se sluncem nebo měsíc
 NDT Star Inspect odkazuje na veřejná vydání na GitHubu. Tmavý vzhled používá neonové akcenty.
 
 Carbolova kuchařka je v katalogu s vlastní ikonou, spuštěním z telefonu a odkazy na aktuální GitHub Releases.
+
+## Automatické vydávání
+
+Po zvýšení `versionName` a `versionCode` v `app/build.gradle` na větvi `main` sestaví GitHub Actions podepsané APK a zveřejní nové vydání. Workflow **Signed Android APK** lze spustit i ručně na `main`. Klíč a heslo jsou uloženy jako šifrované Secrets; před zveřejněním se kontroluje shoda certifikátu s vydáním 1.0.8. Existující vydání se nepřepisují.
