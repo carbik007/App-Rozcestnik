@@ -714,6 +714,12 @@ public class MainActivity extends Activity {
     }
 
     private View icon(App app) {
+        if (app.repo.equals("Znamkovnik") && app.owner.equals("carbik007")) {
+            ImageView view = new ImageView(this);
+            view.setImageResource(cz.approzcestnik.R.drawable.znamkovnik);
+            view.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            return view;
+        }
         if (app.repo.equals("PTS-Menu")) {
             ImageView view = new ImageView(this);
             view.setImageResource(cz.approzcestnik.R.drawable.pts_menu);

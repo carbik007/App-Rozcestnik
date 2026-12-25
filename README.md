@@ -1,4 +1,4 @@
-# App Rozcestník 1.0.9
+# App Rozcestník 1.0.10
 
 Nativní aplikace pro Android 6.0 a novější. Otevřete tuto složku v Android Studiu s JDK 17 a Android SDK 35. Po synchronizaci Gradlu lze aplikaci spustit tlačítkem Run. Pro příkazové sestavení s nainstalovaným Gradlem 8.9 použijte `gradle :app:assembleDebug`.
 
@@ -17,6 +17,8 @@ Aktuální verze Rozcestníku je v záhlaví. Tlačítko se sluncem nebo měsíc
 NDT Star Inspect odkazuje na veřejná vydání na GitHubu. Tmavý vzhled používá neonové akcenty.
 
 Carbolova kuchařka je v katalogu s vlastní ikonou, spuštěním z telefonu a odkazy na aktuální GitHub Releases.
+
+Známkovník je v katalogu s původní ikonou, spuštěním z telefonu a odkazy na aktuální GitHub Releases.
 
 ## Automatické vydávání
 
