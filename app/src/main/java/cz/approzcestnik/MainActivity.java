@@ -356,6 +356,10 @@ public class MainActivity extends Activity {
     }
 
     private String orderKey(App app) {
+        // Keep existing card order and tags after migrating PrestaStock to GitHub.
+        if (app.owner.equalsIgnoreCase("carbik007") && app.repo.equalsIgnoreCase("PrestaStockMobile")) {
+            return "carbik007/prestastock-mobile";
+        }
         return (app.owner + "/" + app.repo).toLowerCase(Locale.ROOT);
     }
 

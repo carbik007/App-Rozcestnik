@@ -146,13 +146,23 @@
     "owner": "carbik007"
   },
   {
-    "repo": "PrestaStock-Mobile",
+    "repo": "PrestaStockMobile",
     "title": "PrestaStock Mobile",
     "mark": "PS",
     "color": "#254784",
     "packageName": "cz.prestastock.mobile",
-    "release": {},
-    "localOnly": true
+    "release": {
+      "tag_name": "v2.0.21",
+      "published_at": "2026-12-26T17:43:18Z",
+      "html_url": "https://github.com/carbik007/PrestaStockMobile/releases/tag/v2.0.21",
+      "assets": [
+        {
+          "name": "PrestaStockMobile-2.0.21.apk",
+          "browser_download_url": "https://github.com/carbik007/PrestaStockMobile/releases/download/v2.0.21/PrestaStockMobile-2.0.21.apk"
+        }
+      ],
+      "body": "Automatická kontrola aktualizací z GitHubu, přímé stažení APK, ruční kontrola v Nastavení. Zachovává inventury GANZO a SRM při shodném podpisu aplikace."
+    }
   },
   {
     "repo": "PrestaOrder-Mobile",

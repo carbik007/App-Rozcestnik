@@ -1,4 +1,4 @@
-# App Rozcestník 1.0.10
+# App Rozcestník 1.0.11
 
 Nativní aplikace pro Android 6.0 a novější. Otevřete tuto složku v Android Studiu s JDK 17 a Android SDK 35. Po synchronizaci Gradlu lze aplikaci spustit tlačítkem Run. Pro příkazové sestavení s nainstalovaným Gradlem 8.9 použijte `gradle :app:assembleDebug`.
 
@@ -19,6 +19,8 @@ NDT Star Inspect odkazuje na veřejná vydání na GitHubu. Tmavý vzhled použ�
 Carbolova kuchařka je v katalogu s vlastní ikonou, spuštěním z telefonu a odkazy na aktuální GitHub Releases.
 
 Známkovník je v katalogu s původní ikonou, spuštěním z telefonu a odkazy na aktuální GitHub Releases.
+
+PrestaStock Mobile nyní načítá vydání z repozitáře carbik007/PrestaStockMobile a nabízí přímý odkaz na APK. Původní pořadí a tagy karty zůstávají zachovány.
 
 ## Automatické vydávání
 
